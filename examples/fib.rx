@@ -1,4 +1,4 @@
-func u8n fib(u8n a, u8n b, u4n counter) {
+fn u8n fib(u8n a, u8n b, u4n counter) {
 	if(counter == 0) {
 		return b;
 	}
@@ -6,7 +6,7 @@ func u8n fib(u8n a, u8n b, u4n counter) {
 	return fib(b, a + b, counter - 1);
 }
 
-func usize main() {
+fn usize main() {
 	fib(0, 1, 11);
 	return 0;
 }

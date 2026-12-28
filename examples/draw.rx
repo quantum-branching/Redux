@@ -1,0 +1,31 @@
+port %X as usize x;
+port %Y as usize y;
+port %COLOR as bool color;
+
+inline fn void draw(usize posX, usize posY) {
+	x = posX;
+	y = posY;
+	color = true;
+	return;
+}
+
+fn void line(usize minX, usize maxX, usize minY, usize maxY) {
+	let usize difX = maxX - minX;
+	let usize difY = maxY - minY;
+
+	let usize posX = minX;
+	let usize posY = minY;
+	
+	while(posX < maxX) {
+		posY = difY * (posX - minX)/difX + minY;
+		draw(posX, posY);
+		posX = posX + 1;
+	}
+
+	return;
+}
+
+fn usize main() {
+	line(0, 7, 2, 5);
+	return 0;
+}

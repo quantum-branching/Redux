@@ -1,4 +1,4 @@
-func usize collatz(u8n x, usize count) {
+fn usize collatz(u8n x, usize count) {
     if(x == 1) {
         return count;
     }
@@ -10,8 +10,8 @@ func usize collatz(u8n x, usize count) {
 	return collatz((x << 1) + x + 1, count + 1);
 }
 
-func usize main() {
-	u8n i = 1;
+fn usize main() {
+	let u8n i = 1;
 	while(i < 256) {
 	    write(NUMB, collatz(i));
 		i = i + 1;
