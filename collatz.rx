@@ -1,0 +1,18 @@
+func usize collatz(u8n x, usize count) {
+    if(x == 1) {
+        return count;
+    }
+
+	if(x % 2 == 0) {
+	    return collatz(x >> 1, count + 1);
+	}
+
+	return collatz((x << 1) + x + 1, count + 1);
+}
+
+func usize main() {
+	u8n i = 1;
+	while(i < 256) {
+	    write(NUMB, collatz(i));
+	}
+}
