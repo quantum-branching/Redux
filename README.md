@@ -1,0 +1,11 @@
+# Redux
+
+Redux is a systems programming language heavily influenced by C and Rust, designed to compile to URCL.
+
+The goal is to combine:
+
+* C's simplicity and relatively straightforward programming model.
+* Rust's emphasis on compile-time safety.
+* The accessibility of low-level programming and computer architecture.
+* A general-purpose programming experience that doesn't require familiarity with URCL.
+
