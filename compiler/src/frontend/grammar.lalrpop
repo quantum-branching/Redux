@@ -1,0 +1,35 @@
+use super::ast::{Stmt, Ident, Expr};
+
+grammar;
+
+pub Statement: Stmt = {
+    "let" <ty: Identifier> <name: Identifier> ";" => Stmt::Declare(ty, name),
+    "let" <ty: Identifier> <name: Identifier> "=" <expr: Expression> ";" => Stmt::DeclareAndAssign(ty, name, expr),
+    <name: Identifier> "=" <expr: Expression> ";" => Stmt::Assign(name, expr),
+}
+
+pub Expression: Expr = {
+    <l: Expression> "+" <r: Factor> => Expr::Add(Box::new(l), Box::new(r)),
+    <l: Expression> "-" <r: Factor> => Expr::Sub(Box::new(l), Box::new(r)),
+    Factor,
+}
+
+pub Factor: Expr = {
+    <l: Factor> "*" <r: Term> => Expr::Mul(Box::new(l), Box::new(r)),
+    <l: Factor> "/" <r: Term> => Expr::Div(Box::new(l), Box::new(r)),
+    Term,
+}
+
+Term: Expr = {
+    "(" <Expression> ")",
+
+    <n:r"[0-9]+(\.[0-9]+)?"> => {
+        Expr::LitNum(n.parse().unwrap())
+    },
+
+    <id: Identifier> => Expr::Variable(id),
+};
+
+pub Identifier: Ident = {
+    <name:r"[a-zA-Z_][a-zA-Z0-9_]*"> => Ident::new(name),
+};
