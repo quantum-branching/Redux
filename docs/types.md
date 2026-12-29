@@ -35,3 +35,41 @@ For integer types there will be some variable width types to match architectures
 ## Booleans
 
 `bool` represents a boolean value and should always be equivalent in usage to `u1` with `1 = true` and `0 = false`.
+
+# Non-primtive Types
+
+## Option Type
+
+Some times a value may or may not exist. In which case, you should handle it via an option type. Before you can access the value, you must unwrap the value which defines a code block for if the value exists (`Some`) and if it doesn't (`None`).
+
+In the `Some` block, you can reference the value as a real value.
+
+```redux
+struct LinkedIntList {
+  int head;
+  option LinkedIntList tail;
+}
+
+fn int get_last(LinkedIntList list) {
+  unwrap(list.tail) {
+    return get_last(list.tail);
+  } {
+    return list.head;
+  }
+}
+```
+
+## Template Types
+
+Some types come in families. To allow for efficient Redux code, using angled brackets allows you to declare a type with any value in the angled brackets.
+
+example
+
+```redux
+struct LinkedList<type a> {
+  a head;
+  option a tail;
+}
+
+fn a LinkedList
+```

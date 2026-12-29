@@ -14,6 +14,7 @@
 * `return`
 * `while`
 * `unsafe`
+* `unwrap`
 
 ## Function Declarations
 
