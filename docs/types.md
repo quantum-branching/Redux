@@ -67,13 +67,17 @@ fn int get_last(LinkedIntList list) {
 
 Some types come in families. To allow for efficient Redux code, using angled brackets allows you to declare a type with any value in the angled brackets.
 
-example
-
 ```redux
 struct LinkedList<type a> {
   a head;
   option a tail;
 }
 
-fn a LinkedList
+fn a LinkedList get_last(LinkedList<type a>) {
+  unwrap(list.tail) {
+    return get_last(list.tail);
+  } {
+    return list.head;
+  }
+}
 ```
