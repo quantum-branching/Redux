@@ -44,6 +44,10 @@ Some times a value may or may not exist. In which case, you should handle it via
 
 In the `Some` block, you can reference the value as a real value.
 
+If the value is referenced in the `None` block, it must be referenced as an `option` type. Therefore best practice is to not set any variables to the an `option` value in the `None` block
+
+Option types also allow indirection of object such as for linked lists.
+
 ```redux
 struct LinkedIntList {
   int head;
