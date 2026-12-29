@@ -27,6 +27,8 @@ fn usize sum(usize x, usize y) {
 
 ## Struct Declarations
 
+Structs must be declared starting with `struct` and its name. Then all of it's components are listed in curly brackets as if you are initializing variables but without the `let` keyword.
+
 ```redux
 struct Person {
 	mut String name;
@@ -69,3 +71,20 @@ Operators are evaluated with the following priorities where operators in the sam
 There are no `++`, `--`, or `?:` operators.  
 Incrementing and decrementing must instead happen on its own line: \`variable \+= 1;\`  
 Similarly, ternary operators must be expanded into if else statements
+
+## Literals
+
+Number literals start with some `0-9` digit and by default are decimal literals
+
+Prefix:
+* `0b` marks a binary literal, `2-9` become invalid digits
+* `0o` marka an octal literal, `8` and `9` become invalid digits
+* `0x` marks a hexadecimal literal, `A-F` become valid digits
+
+All number literals can use underscores within the number except for at the beginning
+
+Decimal number literals can also contain one `.` which can be stored in fixed point or floating point variables
+
+Character literals are wrapped in single quotes `'` while string literals are wrapped in double quotes `"`
+
+There are only two boolean literals `true` and `false` however any non-zero number and zero number, respectively, will suffice.
