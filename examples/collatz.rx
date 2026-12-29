@@ -14,6 +14,6 @@ fn usize main() {
 	let u8n i = 1;
 	while(i < 256) {
 	    write(NUMB, collatz(i));
-		i = i + 1;
+		i += 1;
 	}
 }

@@ -7,13 +7,15 @@
 ## Reserved Keywords
 
 * `fn`
+* `let`
 * `port`
 * `include`
 * `struct`
 * `return`
 * `while`
+* `unsafe`
 
-## Function/Variable Declaration
+## Function Declarations
 
 Functions must be declared starting with `fn`, its return type, the function name, and the arguments (type name) in parenthesis.
 
@@ -22,6 +24,17 @@ fn usize sum(usize x, usize y) {
 	return x + y;
 }
 ```
+
+## Struct Declarations
+
+```redux
+struct Person {
+	mut String name;
+	usize age;
+}
+```
+
+## Variable Declarations
 
 Variables must be declared with `let`, type, variable name, and optionally an initial value. If left uninitialized, this value can be treated as all 0s.
 
