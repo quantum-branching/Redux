@@ -1,0 +1,10 @@
+port %ASCII7 as char tty;
+
+inline fn char getchar() {
+	return tty;
+}
+
+inline fn void putchar(char character) {
+	tty = character;
+	return;
+}

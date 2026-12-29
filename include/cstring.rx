@@ -1,0 +1,84 @@
+port %ASCII7 as char tty;
+
+struct String<usize length> {
+	char[length] string;
+}
+
+inline fn String string_new(String<usize a> new, char[usize b] string) {
+	let usize i = 0;
+
+	if(b > a) {
+		return new;
+	}
+
+	while(i < b) {
+		new.string[i] = string[i];
+		i += 1;
+	}
+
+	while(i < a) {
+		new.string[i] = 0;
+		i += 1;
+	}
+
+	return new;
+}
+
+inline fn void print(String<usize length> string) {
+	let usize i = 0;
+    
+	while(i < length) {
+		let char temp = string[i];
+		
+		if(temp == '\0') {
+			return;
+		}
+		
+		tty = temp;
+		i += 1;
+	}
+	
+	return;
+}
+
+inline fn void println(String<usize length> string) {
+	let usize i = 0;
+
+	while(i < length) {
+		let char temp = string[i];
+
+		if(temp == '\0') {
+			return;
+		}
+
+		tty = temp;
+		i += 1;
+	}
+
+	tty = '\n';
+
+	return;
+}
+
+inline usize strlen(String<usize length> string) {
+	let usize i = 0;
+
+	while(i < length) {
+		if(string[i] == '\0') {
+			return i;
+		}
+
+		i += 1;
+	}
+
+	return length;
+}
+
+inline fn char getchar() {
+	return tty;
+}
+
+inline fn void putchar(char character) {
+	tty = character;
+	return;
+}
