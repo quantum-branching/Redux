@@ -9,7 +9,7 @@
   <img src="https://github.com/quantum-branching/Redux/blob/main/assets/urcl.webp?raw=true"/ width="20%">
 </picture>
 
-Redux is a systems programming language heavily influenced by C and Rust, designed to compile to URCL.
+Redux is a systems programming language heavily influenced by C and Rust, designed to compile to [URCL](https://github.com/ModPunchtree/URCL).
 
 The goal is to combine:
 
