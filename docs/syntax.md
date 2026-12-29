@@ -64,7 +64,6 @@ Operators are evaluated with the following priorities where operators in the sam
 | 12 | Bitwise XOR | `^^` | Left to Right |
 | 13 | Bitwise OR | `\|\|` | Left to Right |
 | 14 | Assignment | `=`, `+=`, `-=`. `*=`, `/=`, `%=`, `<<=`, `>>=`, `&=`, `^=`, `\|=` | Right to Left |
-| 15 | Commas | `,` | Left to Right |
 
 ## Missing Operators
 
