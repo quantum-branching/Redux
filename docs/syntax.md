@@ -59,11 +59,11 @@ Operators are evaluated with the following priorities where operators in the sam
 | 7 | Equality/Inequality operators | `==`, `!=` | Left to Right |
 | 8 | Bitwise AND | `&` | Left to Right |
 | 9 | Bitwise XOR | `^` | Left to Right |
-| 10 | Bitwise OR | `|` | Left to Right |
+| 10 | Bitwise OR | `\|` | Left to Right |
 | 11 | Bitwise AND | `&&` | Left to Right |
 | 12 | Bitwise XOR | `^^` | Left to Right |
-| 13 | Bitwise OR | `||` | Left to Right |
-| 14 | Assignment | `=`, `+=`, `-=`. `*=`, `/=`, `%=`, `<<=`, `>>=`, `&=`, `^=`, `|=` | Right to Left |
+| 13 | Bitwise OR | `\|\|` | Left to Right |
+| 14 | Assignment | `=`, `+=`, `-=`. `*=`, `/=`, `%=`, `<<=`, `>>=`, `&=`, `^=`, `\|=` | Right to Left |
 | 15 | Commas | `,` | Left to Right |
 
 ## Missing Operators
