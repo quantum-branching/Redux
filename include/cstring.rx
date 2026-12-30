@@ -47,7 +47,7 @@ inline fn void print(String<usize length> string) {
 		}
 
 		unsafe<IllegalArrayIndex string> {
-			let char temp = string[i];
+			let char temp = string.string[i];
 		}
 		
 		if(temp == '\0') {
@@ -65,12 +65,12 @@ inline fn void println(String<usize length> string) {
 	let usize i = 0;
 
 	while(true) {
-		catch<IllegalArrayIndex string>(i) {
+		catch<IllegalArrayIndex string.string>(i) {
 			return;
 		}
 		
-		unsafe<IllegalArrayIndex string> {
-			let char temp = string[i];
+		unsafe<IllegalArrayIndex string.string> {
+			let char temp = string.string[i];
 		}
 		
 		if(temp == '\0') {
@@ -91,12 +91,12 @@ inline fn usize strlen(String<usize length> string) {
 	let usize i = 0;
 
 	while(true) {
-		catch<IllegalArrayIndex string>(i) {
+		catch<IllegalArrayIndex string.string>(i) {
 			return length;
 		}
 
-		unsafe<IllegalArrayIndex string> {
-			if(string[i] == '\0') {
+		unsafe<IllegalArrayIndex string.string> {
+			if(string.string[i] == '\0') {
 				return i;
 			}
 		}
