@@ -69,8 +69,8 @@ Operators are evaluated with the following priorities where operators in the sam
 ## Missing Operators
 
 There are no `++`, `--`, or `?:` operators.  
-Incrementing and decrementing must instead happen on its own line: \`variable \+= 1;\`  
-Similarly, ternary operators must be expanded into if else statements
+Incrementing and decrementing must instead happen on its own line: `variable \+= 1;`  
+Similarly, ternary operators must be expanded into `if`-`else` statements
 
 ## Literals
 
