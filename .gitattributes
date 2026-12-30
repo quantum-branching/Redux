@@ -1,0 +1,2 @@
+*.rx linguist-language=Rust linguist-vendored
+*.urcl linguist-language=Assembly
