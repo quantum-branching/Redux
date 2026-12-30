@@ -107,11 +107,3 @@ inline fn usize strlen(String<usize length> string) {
 	return length;
 }
 
-inline fn char getchar() {
-	return tty;
-}
-
-inline fn void putchar(char character) {
-	tty = character;
-	return;
-}
