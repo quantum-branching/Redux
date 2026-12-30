@@ -12,6 +12,8 @@
 * `include`
 * `struct`
 * `return`
+* `if`
+* `else`
 * `while`
 * `unsafe`
 * `catch`
