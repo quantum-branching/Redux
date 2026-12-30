@@ -4,17 +4,19 @@ struct String<usize length> {
 	char[length] string;
 }
 
-inline fn String string_new(String<usize a> new, char[usize b] string) {
+inline fn String string_new(option String<usize a> new, char[usize b] string) {
 	let usize i = 0;
 
 	if(b > a) {
-		return new;
+		return None;
 	}
 
 	while(i < b) {
-		catch<IllegalArrayIndex new, IllegalArrayIndex string>(i) {}
+		catch<IllegalArrayIndex new.string, IllegalArrayIndex string>(i) {
+			i = b;
+		}
 
-		unsafe<IllegalArrayIndex new, IllegalArrayIndex string> {
+		unsafe<IllegalArrayIndex new.string, IllegalArrayIndex string> {
 			new.string[i] = string[i];
 		}
 		
@@ -22,11 +24,11 @@ inline fn String string_new(String<usize a> new, char[usize b] string) {
 	}
 
 	while(true) {
-		catch<IllegalArrayIndex new>(i) {
+		catch<IllegalArrayIndex new.string>(i) {
 			return new;
 		}
 
-		unsafe<IllegalArrayIndex new> {
+		unsafe<IllegalArrayIndex new.string> {
 			new.string[i] = 0;
 		}
 		
@@ -72,6 +74,8 @@ inline fn void println(String<usize length> string) {
 		}
 		
 		if(temp == '\0') {
+
+			tty = '\n'			
 			return;
 		}
 
@@ -80,7 +84,6 @@ inline fn void println(String<usize length> string) {
 	}
 
 	tty = '\n';
-
 	return;
 }
 
