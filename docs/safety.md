@@ -95,3 +95,7 @@ unsafe<IllegalArrayIndex arr> {
 The first unsafe block is covered by the catch. However, the second is not, because idx has been reassigned.
 
 This prevents previously established safety checks from being incorrectly reused after the underlying values have changed.
+
+## Catch Redirection
+
+It is best to divert control flow from catch to prevent reaching the unsafe block. However, that is not always possible or convenient. Therefore if a catch statement caught an error and the catch statement did not divert control flow away from the unsafe block, the unsafe block will be skipped automatically.
