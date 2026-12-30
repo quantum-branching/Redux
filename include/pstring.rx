@@ -1,0 +1,88 @@
+port %ASCII7 as char tty;
+
+struct String<usize capacity>{
+	char[capacity] string;
+	usize length;
+}
+
+inline fn option String<usize capacity> string_new(option String<usize capacity> new, char[usize length] str) {
+	let usize i = 0;
+
+	if(length > capacity) {
+		return None;
+	}
+
+	while(true) {
+		catch<IllegalArrayIndex new.string, IllegalArrayIndex str>(i) {
+			return new;
+		}
+
+		unsafe<IllegalArrayIndex new.string, IllegalArrayIndex str> {
+			new.string[i] = str[i];
+		}
+
+		i += 1;
+
+	return new;
+}
+
+inline fn void print(String<usize capacity> str) {
+	let usize i = 0;
+
+	if(str.length > capacity) {
+		return;
+	}
+
+	while(true) {
+		if(i >= str.length) {
+			return;
+		}
+		
+		catch<IllegalArrayIndex str.string>(i) {
+			return;
+		}
+
+		unsafe<IllegalArrayIndex str.string> {
+			tty = str.string[i];
+		}
+
+		i += 1;
+	}
+}
+
+inline fn void println(String<usize capacity> str) {
+	let usize i = 0;
+
+	if(str.length > capacity) {
+		return;
+	}
+
+	while(true) {
+		if(i >= str.length) {
+			tty = '\n';
+			return;
+		}
+
+		catch<IllegalArrayIndex str.string>(i) {
+			tty = '\n';
+			return;
+		}
+
+		unsafe<IllegalArrayIndex str.string> {
+			tty = str.string[i];
+		}
+
+		i += 1;
+	}
+
+	tty = '\n';
+	return;
+}
+
+inline fn usize strlen(string<usize capacity> str) {
+	if(str.length > capacity) {
+		return 0;
+	}
+
+	return str.length;
+}
