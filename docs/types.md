@@ -81,3 +81,13 @@ fn a LinkedList get_last(LinkedList<type a>) {
   }
 }
 ```
+
+## Arrays
+
+Arrays can be thought of as templated structs (`struct Array<type t, usize n>`) with repeated elements. Each element can be retrieved as an option type as defined by a bounds check using brackets. If the bound check fails, none will be returned. The bound check and option type can be avoided by placing the array index in an `unsafe<IllegalArrayIndex>` block. This will assume that the index is within bounds and skips the bounds checker.
+
+```redux
+unsafe<IllegalArrayIndex arr> fn i8 get(i8[usize n] arr, usize idx) {
+  return arr[idx];
+}
+```
