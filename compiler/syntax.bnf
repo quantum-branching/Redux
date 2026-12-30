@@ -1,0 +1,48 @@
+<declaration-identifier> ::= "let" <type> <identifier> | "let" "mut" <type> <identifier>
+
+<assignment-expression> ::= <identifier> <assignment-op> <lor-expression>
+						  | <declaration-identifier> "=" <lor-expression>
+						  | <lor-expression>
+
+<assignment-op> ::= "=" | "+=" | "-=" | "*=" | "/=" | "%=" | "<<=" | ">>=" | "&=" | "^=" | "|="
+
+<lor-expression> ::= <lor-expression> "||" <lxor-expression> | <lxor-expression>
+<lxor-expression> ::= <lxor-expression> "^^" <land-expression> | <land-expression>
+<land-expression> ::= <land-expression> "&&" <bor-expression> | <bor-expression>
+<bor-expression> ::= <bor-expression> "|" <bxor-expression> | <bxor-expression>
+<bxor-expression> ::= <bxor-expression> "^" <band-expression> | <band-expression>
+<band-expression> ::= <band-expression> "&" <eq-expression> | <eq-expression>
+
+<eq-expression> ::= <eq-expression> "==" <relational-expression>
+				  | <eq-expression> "!=" <relational-expression>
+				  | <relational-expression>
+
+<relational-expression> ::= <relational-expression> "<" <shift-expression>
+						  | <relational-expression> ">" <shift-expression>
+						  | <relational-expression> "<=" <shift-expression>
+						  | <relational-expression> ">=" <shift-expression>
+						  | <shift-expression>
+
+<shift-expression> ::= <shift-expression> "<<" <add-expression>
+					 | <shift-expression> ">>" <add-expression>
+					 | <add-expression>
+
+<add-expression> ::= <add-expression> "+" <mult-expression>
+				   | <add-expression> "-" <mult-expression>
+				   | <mult-expression>
+
+<mult-expression> ::= <mult-expression> "*" <unary-expression>
+					| <mult-expression> "/" <unary-expression>
+					| <mult-expression> "%" <unary-expression>
+					| <unary-expression>
+
+<unary-expression> ::= "+" <unary-expression>
+					 | "-" <unary-expression>
+					 | "~" <unary-expression>
+					 | "!" <unary-expression>
+					 | <parenthetical>
+
+<parenthetical> ::= "(" <lor-expression> ")"
+				| <identifier>
+				| <literal>
+
