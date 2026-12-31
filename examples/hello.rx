@@ -1,0 +1,8 @@
+include <cstring.rx>;
+
+fn usize main() {
+    String<14> hello;
+    hello = string_new(hello, "Hello, World!");
+    println(hello);
+    return 0;
+}
