@@ -18,8 +18,6 @@ unsafe<IllegalArrayIndex arr> {
 }
 ```
 
-In this example, the programmer is assuming that idx is a valid index into arr.
-
 Unsafe assumptions can also be declared at the function level. This allows functions to communicate their safety requirements to callers without generating their own safety checks.
 
 ```redux
