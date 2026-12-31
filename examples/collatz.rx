@@ -1,4 +1,4 @@
-port %NUMB as number;
+port %NUMB as usize number;
 
 fn usize collatz(u8n x, usize count) {
     if(x == 1) {
