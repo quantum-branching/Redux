@@ -14,7 +14,7 @@ fn usize collatz(u8n x, usize count) {
 
 fn usize main() {
 	let u8n i = 1;
-	while(i < 256) {
+	while(i != 0) {
 	    number = collatz(i);
 		i += 1;
 	}
