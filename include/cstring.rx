@@ -5,7 +5,7 @@ struct String<usize length> {
 }
 
 inline fn String<usize a> string_new(option String<usize a> new, char[usize b] string) {
-	let usize i = 0;
+	let mut usize i = 0;
 
 	if(b > a) {
 		return None;
@@ -39,7 +39,7 @@ inline fn String<usize a> string_new(option String<usize a> new, char[usize b] s
 }
 
 inline fn void print(String<usize length> string) {
-	let usize i = 0;
+	let mut usize i = 0;
     
 	while(true) {
 		catch<IllegalArrayIndex string>(i) {
@@ -62,7 +62,7 @@ inline fn void print(String<usize length> string) {
 }
 
 inline fn void println(String<usize length> string) {
-	let usize i = 0;
+	let mut usize i = 0;
 
 	while(true) {
 		catch<IllegalArrayIndex string.string>(i) {
@@ -88,7 +88,7 @@ inline fn void println(String<usize length> string) {
 }
 
 inline fn usize strlen(String<usize length> string) {
-	let usize i = 0;
+	let mut usize i = 0;
 
 	while(true) {
 		catch<IllegalArrayIndex string.string>(i) {
