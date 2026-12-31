@@ -4,7 +4,7 @@ struct String<usize length> {
 	char[length] string;
 }
 
-inline fn String<usize a> string_new(option String<usize a> new, char[usize b] string) {
+inline fn option String<usize a> string_new(String<usize a> new, char[usize b] string) {
 	let mut usize i = 0;
 
 	if(b > a) {
