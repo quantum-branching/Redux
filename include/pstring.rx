@@ -5,7 +5,7 @@ struct String<usize capacity>{
 	usize length;
 }
 
-inline fn option String<usize capacity> string_new(option String<usize capacity> new, char[usize length] str) {
+fn option String<usize capacity> string_new(option String<usize capacity> new, char[usize length] str) {
 	let usize i = 0;
 
 	if(length > capacity) {
@@ -20,7 +20,7 @@ inline fn option String<usize capacity> string_new(option String<usize capacity>
 	return new;
 }
 
-inline fn void print(String<usize capacity> str) {
+fn void print(String<usize capacity> str) {
 	let usize i = 0;
 
 	if(str.length > capacity) {
@@ -33,7 +33,7 @@ inline fn void print(String<usize capacity> str) {
 	}
 }
 
-inline fn void println(String<usize capacity> str) {
+fn void println(String<usize capacity> str) {
 	let usize i = 0;
 
 	if(str.length > capacity) {
@@ -49,7 +49,7 @@ inline fn void println(String<usize capacity> str) {
 	return;
 }
 
-inline fn usize strlen(string<usize capacity> str) {
+fn usize strlen(string<usize capacity> str) {
 	if(str.length > capacity) {
 		return 0;
 	}

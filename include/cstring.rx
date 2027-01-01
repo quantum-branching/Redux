@@ -4,7 +4,7 @@ struct String<usize length> {
 	char[length] string;
 }
 
-inline fn option String<usize a> string_new(String<usize a> new, char[usize b] string) {
+fn option String<usize a> string_new(String<usize a> new, char[usize b] string) {
 	let mut usize i = 0;
 
 	if(b > a) {
@@ -24,7 +24,7 @@ inline fn option String<usize a> string_new(String<usize a> new, char[usize b] s
 	return new;
 }
 
-inline fn void print(String<usize length> string) {
+fn void print(String<usize length> string) {
 	let mut usize i = 0;
     
 	while(i < length) {
@@ -41,7 +41,7 @@ inline fn void print(String<usize length> string) {
 	return;
 }
 
-inline fn void println(String<usize length> string) {
+fn void println(String<usize length> string) {
 	let mut usize i = 0;
 
 	while(i < length) {
@@ -60,7 +60,7 @@ inline fn void println(String<usize length> string) {
 	return;
 }
 
-inline fn usize strlen(String<usize length> string) {
+fn usize strlen(String<usize length> string) {
 	let mut usize i = 0;
 
 	while(i < length) {
