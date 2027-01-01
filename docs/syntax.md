@@ -30,6 +30,14 @@ fn usize sum(usize x, usize y) {
 }
 ```
 
+## Port Declarations
+
+You can declare access to any port available in [URCL](https://github.com/ModPunchtree/URCL/blob/main/Release/1.5/URCL%20V1.5.0.md#ports-1) by using the `port as` syntax which requires that you specify a variable type and name to treat the port as. This allows you to interface the port as a variable: each time you write to the variable - you send a value to the port, each time you read from the variable - you read from the port. However, despite being able to treat the port as a variable, remember that it does not store any information.
+
+```redux
+port %ASCII7 as char tty;
+```
+
 ## Struct Declarations
 
 Structs must be declared starting with `struct` and its name. Then all of it's components are listed in curly brackets as if you are initializing variables but without the `let` keyword.
