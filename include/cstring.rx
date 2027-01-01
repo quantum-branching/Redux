@@ -12,26 +12,12 @@ inline fn option String<usize a> string_new(String<usize a> new, char[usize b] s
 	}
 
 	while(i < b) {
-		catch<IllegalArrayIndex new.string, IllegalArrayIndex string>(i) {
-			i = b;
-		}
-
-		unsafe<IllegalArrayIndex new.string, IllegalArrayIndex string> {
-			new.string[i] = string[i];
-		}
-		
+		new.string[i] = string[i];
 		i += 1;
 	}
 
-	while(true) {
-		catch<IllegalArrayIndex new.string>(i) {
-			return new;
-		}
-
-		unsafe<IllegalArrayIndex new.string> {
-			new.string[i] = 0;
-		}
-		
+	while(i < a) {
+		new.string[i] = 0;
 		i += 1;
 	}
 
@@ -41,15 +27,9 @@ inline fn option String<usize a> string_new(String<usize a> new, char[usize b] s
 inline fn void print(String<usize length> string) {
 	let mut usize i = 0;
     
-	while(true) {
-		catch<IllegalArrayIndex string>(i) {
-			return;
-		}
-
-		unsafe<IllegalArrayIndex string> {
-			let char temp = string.string[i];
-		}
-		
+	while(i < length) {
+		let char temp = string.string[i];
+				
 		if(temp == '\0') {
 			return;
 		}
@@ -64,17 +44,10 @@ inline fn void print(String<usize length> string) {
 inline fn void println(String<usize length> string) {
 	let mut usize i = 0;
 
-	while(true) {
-		catch<IllegalArrayIndex string.string>(i) {
-			return;
-		}
-		
-		unsafe<IllegalArrayIndex string.string> {
-			let char temp = string.string[i];
-		}
+	while(i < length) {
+		let char temp = string.string[i];
 		
 		if(temp == '\0') {
-
 			tty = '\n'			
 			return;
 		}
@@ -90,15 +63,9 @@ inline fn void println(String<usize length> string) {
 inline fn usize strlen(String<usize length> string) {
 	let mut usize i = 0;
 
-	while(true) {
-		catch<IllegalArrayIndex string.string>(i) {
-			return length;
-		}
-
-		unsafe<IllegalArrayIndex string.string> {
-			if(string.string[i] == '\0') {
-				return i;
-			}
+	while(i < length) {
+		if(string.string[i] == '\0') {
+			return i;
 		}
 
 		i += 1;

@@ -12,16 +12,10 @@ inline fn option String<usize capacity> string_new(option String<usize capacity>
 		return None;
 	}
 
-	while(true) {
-		catch<IllegalArrayIndex new.string, IllegalArrayIndex str>(i) {
-			return new;
-		}
-
-		unsafe<IllegalArrayIndex new.string, IllegalArrayIndex str> {
-			new.string[i] = str[i];
-		}
-
+	while(i < length) {
+		new.string[i] = str[i];
 		i += 1;
+	}
 
 	return new;
 }
@@ -33,19 +27,8 @@ inline fn void print(String<usize capacity> str) {
 		return;
 	}
 
-	while(true) {
-		if(i >= str.length) {
-			return;
-		}
-		
-		catch<IllegalArrayIndex str.string>(i) {
-			return;
-		}
-
-		unsafe<IllegalArrayIndex str.string> {
-			tty = str.string[i];
-		}
-
+	while(i < str.len) {
+		tty = str.string[i];
 		i += 1;
 	}
 }
@@ -57,21 +40,8 @@ inline fn void println(String<usize capacity> str) {
 		return;
 	}
 
-	while(true) {
-		if(i >= str.length) {
-			tty = '\n';
-			return;
-		}
-
-		catch<IllegalArrayIndex str.string>(i) {
-			tty = '\n';
-			return;
-		}
-
-		unsafe<IllegalArrayIndex str.string> {
-			tty = str.string[i];
-		}
-
+	while(i < str.length) {
+		tty = str.string[i];
 		i += 1;
 	}
 
